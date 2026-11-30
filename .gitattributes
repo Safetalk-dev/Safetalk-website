@@ -1,0 +1,1 @@
+public/releases/SafeTalk-1.0.0.apk filter=lfs diff=lfs merge=lfs -text
