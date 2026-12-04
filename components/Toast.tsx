@@ -38,7 +38,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
       {children}
       <div className="pointer-events-none fixed right-4 bottom-4 z-50 flex w-[min(100%-2rem,22rem)] flex-col gap-2">
         {toasts.map((item) => (
-          <div key={item.id} className="pointer-events-auto rounded-2xl bg-ink p-4 text-paper shadow-lg" role="status">
+          <div key={item.id} className="pointer-events-auto rounded-2xl bg-[#142421] p-4 text-[#f4f7f5] shadow-lg" role="status">
             <div className="flex items-start justify-between gap-3">
               <p className="font-medium">{item.title}</p>
               <button type="button" onClick={() => removeToast(item.id)} className="text-sm text-[#c5d5ce]" aria-label="Dismiss">

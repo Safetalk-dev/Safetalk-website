@@ -31,7 +31,7 @@ const LINES = [
 
 export function CrisisBanner() {
   return (
-    <section id="crisis" className="bg-ink py-16 text-paper lg:py-20">
+    <section id="crisis" className="bg-[#142421] py-16 text-[#f4f7f5] lg:py-20">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <h2 className="max-w-2xl font-serif text-4xl leading-tight font-semibold tracking-tight sm:text-5xl">
           If this is an emergency, call a crisis line.
@@ -43,10 +43,10 @@ export function CrisisBanner() {
 
         <ul className="mt-10 grid gap-px overflow-hidden rounded-2xl bg-[#244039] sm:grid-cols-2">
           {LINES.map((line) => (
-            <li key={line.name} className="bg-ink">
+            <li key={line.name} className="bg-[#142421]">
               <a href={line.href} className="block p-5 hover:bg-[#18312b] sm:p-6">
                 <span className="block text-sm text-[#c5d5ce]">{line.name}</span>
-                <span className="mt-2 block font-serif text-3xl text-paper">{line.number}</span>
+                <span className="mt-2 block font-serif text-3xl text-[#f4f7f5]">{line.number}</span>
                 <span className="mt-2 block text-sm text-[#c5d5ce]">{line.note}</span>
               </a>
             </li>

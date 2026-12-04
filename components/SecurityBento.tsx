@@ -9,18 +9,12 @@ function toHex(buffer: Uint8Array): string {
 }
 
 const FACTS = [
-  {
-    title: "No account",
-    text: "The temporary name is made on your phone. SafeTalk does not ask for a phone number, an email, or a social login.",
-  },
+
   {
     title: "Encrypted here first",
     text: "Messages are encrypted on the device before they travel. The matching service only introduces the two phones.",
   },
-  {
-    title: "Cleared when you leave",
-    text: "The session lives in memory. Disconnect, and the messages and keys are wiped. They are not kept as a log.",
-  },
+  
 ];
 
 export function SecurityBento({ onOpenWhitepaper }: { onOpenWhitepaper: () => void }) {
@@ -53,6 +47,8 @@ export function SecurityBento({ onOpenWhitepaper }: { onOpenWhitepaper: () => vo
   }, []);
 
   useEffect(() => {
+    // The ciphertext is derived asynchronously; state updates when it resolves.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     encryptPreview(sentence);
   }, [sentence, epoch, encryptPreview]);
 

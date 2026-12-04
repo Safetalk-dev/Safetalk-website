@@ -1,14 +1,13 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
+import { apkDownloadPath } from "@/lib/release";
 import { useToast } from "./Toast";
 
 interface ModalProps {
   isOpen: boolean;
   onClose: () => void;
 }
-
-const RELEASE_URL = "https://safetalk.app/releases/SafeTalk-v1.0.0-release.apk";
 
 function ModalShell({
   isOpen,
@@ -19,7 +18,10 @@ function ModalShell({
 }: ModalProps & { label: string; wide?: boolean; children: React.ReactNode }) {
   const dialogRef = useRef<HTMLDivElement>(null);
   const onCloseRef = useRef(onClose);
-  onCloseRef.current = onClose;
+
+  useEffect(() => {
+    onCloseRef.current = onClose;
+  }, [onClose]);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -40,7 +42,7 @@ function ModalShell({
 
   return (
     <div className="fixed inset-0 z-50 flex items-end justify-center p-4 sm:items-center">
-      <button type="button" aria-label="Close dialog" className="absolute inset-0 bg-ink/50" onClick={onClose} />
+      <button type="button" aria-label="Close dialog" className="absolute inset-0 bg-black/50" onClick={onClose} />
       <div
         ref={dialogRef}
         role="dialog"
@@ -70,22 +72,26 @@ export function QrModal({ isOpen, onClose }: ModalProps) {
       <p className="mt-2 text-sm leading-relaxed text-muted">
         The code opens the Android release link. You can also copy it and paste it into the phone’s browser.
       </p>
-      <div className="mx-auto mt-6 w-fit rounded-2xl bg-white p-4 ring-1 ring-line">
-        <svg viewBox="0 0 100 100" className="h-48 w-48" aria-hidden="true">
-          <rect width="100" height="100" fill="white" />
-          <path fill="#142421" d="M8 8h28v28H8zM14 14h16v16H14zM18 18h8v8h-8zM64 8h28v28H64zM70 14h16v16H70zM74 18h8v8h-8zM8 64h28v28H8zM14 70h16v16H14zM18 74h8v8h-8z" />
-          <path fill="#1c6b52" d="M44 10h8v8h-8zM56 10h8v8h-8zM44 22h12v8H44zM60 26h6v6h-6zM44 44h8v14h-8zM56 48h8v8h-8zM70 44h10v8H70zM84 48h8v10h-8zM44 70h10v8H44zM58 68h8v12h-8zM72 64h8v8h-8zM84 70h8v8h-8zM70 80h8v12h-8zM82 84h10v8H82zM44 84h16v8H44z" />
-        </svg>
+      <div className="mx-auto mt-6 w-fit rounded-2xl bg-surface p-4 ring-1 ring-line">
+        {/* eslint-disable-next-line @next/next/no-img-element -- SVG QR route */}
+        <img
+          src="/api/download-qr"
+          alt="QR code that opens the SafeTalk Android download"
+          width={192}
+          height={192}
+          className="h-48 w-48"
+        />
       </div>
       <button
         type="button"
         onClick={() => {
-          navigator.clipboard?.writeText(RELEASE_URL);
+          const url = `${window.location.origin}${apkDownloadPath}`;
+          navigator.clipboard?.writeText(url);
           setCopied(true);
           toast({ title: "Link copied", description: "Paste it into your Android browser.", type: "success" });
           window.setTimeout(() => setCopied(false), 2000);
         }}
-        className="mt-6 inline-flex min-h-11 w-full items-center justify-center rounded-full bg-pine text-sm font-medium text-white hover:bg-pine-deep"
+        className="mt-6 inline-flex min-h-11 w-full items-center justify-center rounded-full bg-pine text-sm font-medium text-on-pine hover:bg-pine-deep"
       >
         {copied ? "Copied" : "Copy the install link"}
       </button>
@@ -157,13 +163,13 @@ export function WaitlistModal({ isOpen, onClose }: ModalProps) {
             value={email}
             onChange={(event) => setEmail(event.target.value)}
             placeholder="you@example.com"
-            className="mt-2 w-full rounded-xl border border-line bg-white px-3 py-3 text-base"
+            className="mt-2 w-full rounded-xl border border-line bg-surface px-3 py-3 text-base"
           />
         </label>
         <button
           type="submit"
           disabled={sending}
-          className="inline-flex min-h-12 w-full items-center justify-center rounded-full bg-pine text-sm font-medium text-white hover:bg-pine-deep disabled:opacity-60"
+          className="inline-flex min-h-12 w-full items-center justify-center rounded-full bg-pine text-sm font-medium text-on-pine hover:bg-pine-deep disabled:opacity-60"
         >
           {sending ? "Saving…" : "Join the list"}
         </button>
@@ -201,7 +207,7 @@ export function ListenerModal({ isOpen, onClose }: ModalProps) {
           className={`rounded-2xl p-4 text-left ${role === "peer" ? "bg-ink text-paper" : "bg-mist text-ink"}`}
         >
           <span className="block font-serif text-xl">Peer listener</span>
-          <span className={`mt-1 block text-sm ${role === "peer" ? "text-[#c5d5ce]" : "text-muted"}`}>
+          <span className={`mt-1 block text-sm ${role === "peer" ? "text-paper/70" : "text-muted"}`}>
             You sit with people. You do not treat them.
           </span>
         </button>
@@ -211,7 +217,7 @@ export function ListenerModal({ isOpen, onClose }: ModalProps) {
           className={`rounded-2xl p-4 text-left ${role === "therapist" ? "bg-ink text-paper" : "bg-mist text-ink"}`}
         >
           <span className="block font-serif text-xl">Counselor</span>
-          <span className={`mt-1 block text-sm ${role === "therapist" ? "text-[#c5d5ce]" : "text-muted"}`}>
+          <span className={`mt-1 block text-sm ${role === "therapist" ? "text-paper/70" : "text-muted"}`}>
             You have a license we can check.
           </span>
         </button>
@@ -236,23 +242,23 @@ export function ListenerModal({ isOpen, onClose }: ModalProps) {
         <div className="grid gap-3 sm:grid-cols-2">
           <label className="block text-sm">
             Name
-            <input required value={form.name} onChange={set("name")} autoComplete="name" className="mt-1 w-full rounded-xl border border-line bg-white px-3 py-3" />
+            <input required value={form.name} onChange={set("name")} autoComplete="name" className="mt-1 w-full rounded-xl border border-line bg-surface px-3 py-3" />
           </label>
           <label className="block text-sm">
             Email
-            <input required type="email" value={form.email} onChange={set("email")} autoComplete="email" className="mt-1 w-full rounded-xl border border-line bg-white px-3 py-3" />
+            <input required type="email" value={form.email} onChange={set("email")} autoComplete="email" className="mt-1 w-full rounded-xl border border-line bg-surface px-3 py-3" />
           </label>
         </div>
         {role === "therapist" && (
           <label className="block text-sm">
             License number
-            <input required value={form.license} onChange={set("license")} className="mt-1 w-full rounded-xl border border-line bg-white px-3 py-3" />
+            <input required value={form.license} onChange={set("license")} className="mt-1 w-full rounded-xl border border-line bg-surface px-3 py-3" />
           </label>
         )}
         <div className="grid gap-3 sm:grid-cols-2">
           <label className="block text-sm">
             Experience
-            <select value={form.experience} onChange={set("experience")} className="mt-1 w-full rounded-xl border border-line bg-white px-3 py-3">
+            <select value={form.experience} onChange={set("experience")} className="mt-1 w-full rounded-xl border border-line bg-surface px-3 py-3">
               <option value="under-1">Under a year</option>
               <option value="1-3">1 to 3 years</option>
               <option value="3-5">3 to 5 years</option>
@@ -261,17 +267,17 @@ export function ListenerModal({ isOpen, onClose }: ModalProps) {
           </label>
           <label className="block text-sm">
             Languages
-            <input value={form.languages} onChange={set("languages")} className="mt-1 w-full rounded-xl border border-line bg-white px-3 py-3" />
+            <input value={form.languages} onChange={set("languages")} className="mt-1 w-full rounded-xl border border-line bg-surface px-3 py-3" />
           </label>
         </div>
         <label className="block text-sm">
           Why do you want to listen here?
-          <textarea value={form.bio} onChange={set("bio")} rows={4} className="mt-1 w-full resize-y rounded-xl border border-line bg-white px-3 py-3" />
+          <textarea value={form.bio} onChange={set("bio")} rows={4} className="mt-1 w-full resize-y rounded-xl border border-line bg-surface px-3 py-3" />
         </label>
         <button
           type="submit"
           disabled={sending}
-          className="inline-flex min-h-12 w-full items-center justify-center rounded-full bg-pine text-sm font-medium text-white hover:bg-pine-deep disabled:opacity-60"
+          className="inline-flex min-h-12 w-full items-center justify-center rounded-full bg-pine text-sm font-medium text-on-pine hover:bg-pine-deep disabled:opacity-60"
         >
           {sending ? "Sending…" : "Send the application"}
         </button>

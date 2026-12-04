@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
   --font-sans: var(--font-outfit), "Segoe UI", sans-serif;
   --font-serif: var(--font-fraunces), Georgia, serif;
@@ -12,15 +14,36 @@
   --color-line: #cfdcd6;
   --color-signal: #8d2f2a;
   --color-night: #10211c;
+  --color-surface: #ffffff;
+  --color-on-pine: #ffffff;
+}
+
+.dark {
+  color-scheme: dark;
+  --color-paper: #0a1210;
+  --color-ink: #e8f0ec;
+  --color-pine: #7ad3b2;
+  --color-pine-deep: #9fe4c8;
+  --color-mist: #101b17;
+  --color-muted: #a9bdb4;
+  --color-line: #263931;
+  --color-signal: #ff9b8f;
+  --color-night: #050d0a;
+  --color-surface: #12201b;
+  --color-on-pine: #06231a;
 }
 
 html {
   scroll-behavior: smooth;
+  color-scheme: light;
 }
 
 body {
   background: var(--color-paper);
   color: var(--color-ink);
+  transition:
+    background-color 200ms ease,
+    color 200ms ease;
 }
 
 section[id] {
@@ -37,6 +60,11 @@ section[id] {
   color: var(--color-ink);
 }
 
+.dark ::selection {
+  background: #2c4a3f;
+  color: var(--color-ink);
+}
+
 ::-webkit-scrollbar {
   width: 10px;
   height: 10px;
@@ -50,6 +78,10 @@ section[id] {
   background: #b7c9c0;
   border-radius: 999px;
   border: 2px solid var(--color-paper);
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: #2c443a;
 }
 
 @media (prefers-reduced-motion: reduce) {

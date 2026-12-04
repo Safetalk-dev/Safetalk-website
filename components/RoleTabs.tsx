@@ -38,7 +38,7 @@ export function RoleTabs({ onOpenListenerModal }: { onOpenListenerModal: () => v
                 aria-selected={selected}
                 onClick={() => setActive(tab.id)}
                 className={`min-h-11 rounded-full px-4 text-left text-sm sm:text-center ${
-                  selected ? "bg-ink text-paper" : "bg-paper text-ink hover:bg-white"
+                  selected ? "bg-ink text-paper" : "bg-paper text-ink hover:bg-surface"
                 }`}
               >
                 {tab.label}

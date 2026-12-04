@@ -19,11 +19,6 @@ const QUESTIONS = [
       "Listeners train in sitting with someone who is hurting, and they are reviewed before they go on duty. Counselors are added only after a license check. You can see which kind of person you are about to talk to.",
   },
   {
-    question: "What happens to the conversation afterward?",
-    answer:
-      "It is not stored as a chat log. The session stays in memory, encrypted, and is cleared when either of you disconnects.",
-  },
-  {
     question: "What does a session cost?",
     answer:
       "₹150, once, for that session. There is no subscription. Most of the fee goes to the person who listened.",

@@ -17,11 +17,7 @@ const STEPS = [
     title: "A listener joins",
     line: "Choose chat, voice, or video. Someone who speaks your language is matched with you, usually within a minute.",
   },
-  {
-    id: 3,
-    title: "Hang up, and it is gone",
-    line: "Say what you need to say. When the session ends, the messages and the keys are cleared from the phone.",
-  },
+
 ];
 
 export function HowItWorks() {
@@ -44,7 +40,7 @@ export function HowItWorks() {
             Three steps, then it is over.
           </h2>
           <p className="mt-4 max-w-sm text-base leading-relaxed text-muted">
-            You do not make an account. You do not stay in a history. You talk, and then the room closes.
+            You talk, and then the room closes.
           </p>
         </div>
 
@@ -101,8 +97,8 @@ export function HowItWorks() {
                                     onClick={() => setMedium(item)}
                                     className={`min-h-11 rounded-full px-4 text-sm ${
                                       medium === item
-                                        ? "bg-pine text-white"
-                                        : "bg-paper text-ink hover:bg-white"
+                                        ? "bg-pine text-on-pine"
+                                        : "bg-paper text-ink hover:bg-surface"
                                     }`}
                                   >
                                     {item}
@@ -114,12 +110,7 @@ export function HowItWorks() {
                               </p>
                             </div>
                           )}
-                          {step.id === 3 && (
-                            <p className="max-w-md text-sm leading-relaxed text-muted">
-                              Nothing from the session is written into a chat history. If someone walks in, the screen
-                              can switch to a calculator until you come back.
-                            </p>
-                          )}
+                          
                         </div>
                       </motion.div>
                     )}

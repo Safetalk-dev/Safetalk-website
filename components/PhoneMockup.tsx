@@ -92,7 +92,7 @@ export function PhoneMockup() {
   return (
     <div className="w-full max-w-[320px]">
       <div className="rounded-[2.1rem] bg-night p-3 shadow-[0_28px_50px_-28px_rgba(20,36,33,0.55)] ring-1 ring-black/10">
-        <div className="flex min-h-[560px] flex-col overflow-hidden rounded-[1.6rem] bg-[#163028] text-paper">
+        <div className="flex min-h-[560px] flex-col overflow-hidden rounded-[1.6rem] bg-[#163028] text-[#f4f7f5]">
           <div className="flex items-center justify-between px-5 pt-3 text-[11px] text-[#c5d5ce]">
             <span>9:41</span>
             <span>{ended ? "Ended" : "Private"}</span>
@@ -107,7 +107,7 @@ export function PhoneMockup() {
                 exit={{ opacity: 0 }}
                 className="flex flex-1 flex-col px-4 pb-4"
               >
-                <p className="pt-6 text-right font-serif text-4xl text-paper">{calc}</p>
+                <p className="pt-6 text-right font-serif text-4xl text-[#f4f7f5]">{calc}</p>
                 <div className="mt-auto grid grid-cols-4 gap-2 pt-6 text-sm">
                   {KEYS.map((key) => (
                     <button
@@ -115,7 +115,7 @@ export function PhoneMockup() {
                       type="button"
                       onClick={() => pressCalc(key)}
                       className={`rounded-xl py-3 ${
-                        key === "=" ? "col-span-2 bg-pine text-white" : "bg-white/10 text-paper"
+                        key === "=" ? "col-span-2 bg-[#2a8a6b] text-white" : "bg-white/10 text-[#f4f7f5]"
                       }`}
                     >
                       {key}
@@ -149,7 +149,7 @@ export function PhoneMockup() {
                     setSeconds(0);
                     setNameIndex((value) => (value + 1) % NAMES.length);
                   }}
-                  className="mt-6 min-h-11 rounded-full bg-paper px-4 text-sm text-night"
+                  className="mt-6 min-h-11 rounded-full bg-[#f4f7f5] px-4 text-sm text-[#10211c]"
                 >
                   Start another session
                 </button>
@@ -176,7 +176,7 @@ export function PhoneMockup() {
                       key={item}
                       type="button"
                       onClick={() => setTab(item)}
-                      className={`min-h-9 rounded-full ${tab === item ? "bg-paper text-night" : "text-[#c5d5ce]"}`}
+                      className={`min-h-9 rounded-full ${tab === item ? "bg-[#f4f7f5] text-[#10211c]" : "text-[#c5d5ce]"}`}
                     >
                       {item === "voice" ? "Voice" : "Chat"}
                     </button>
@@ -241,8 +241,8 @@ export function PhoneMockup() {
                           key={`${message.sender}-${index}`}
                           className={`max-w-[85%] rounded-2xl px-3 py-2 leading-relaxed ${
                             message.sender === "me"
-                              ? "ml-auto bg-paper text-night"
-                              : "bg-black/20 text-paper"
+                              ? "ml-auto bg-[#f4f7f5] text-[#10211c]"
+                              : "bg-black/20 text-[#f4f7f5]"
                           }`}
                         >
                           {message.text}
@@ -264,9 +264,9 @@ export function PhoneMockup() {
                         onChange={(event) => setDraft(event.target.value)}
                         placeholder="Write a message"
                         aria-label="Message"
-                        className="min-w-0 flex-1 rounded-full bg-black/20 px-3 py-2 text-sm text-paper placeholder:text-[#9eb2ab]"
+                        className="min-w-0 flex-1 rounded-full bg-black/20 px-3 py-2 text-sm text-[#f4f7f5] placeholder:text-[#9eb2ab]"
                       />
-                      <button type="submit" aria-label="Send" className="flex h-10 w-10 items-center justify-center rounded-full bg-paper text-night">
+                      <button type="submit" aria-label="Send" className="flex h-10 w-10 items-center justify-center rounded-full bg-[#f4f7f5] text-[#10211c]">
                         <Send className="h-4 w-4" />
                       </button>
                     </form>

@@ -2,19 +2,18 @@
 
 import React from "react";
 import { motion, useReducedMotion } from "framer-motion";
+import { apkDownloadPath } from "@/lib/release";
 import { PhoneMockup } from "./PhoneMockup";
 
 interface HeroProps {
   onOpenQrModal: () => void;
   onOpenListenerModal: () => void;
-  onDownloadApk: () => void;
   onDownloadWindows: () => void;
 }
 
 export function Hero({
   onOpenQrModal,
   onOpenListenerModal,
-  onDownloadApk,
   onDownloadWindows,
 }: HeroProps) {
   const reduce = useReducedMotion();
@@ -37,27 +36,14 @@ export function Hero({
           </p>
 
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
-            <button
-              type="button"
-              onClick={onDownloadApk}
-              className="inline-flex min-h-12 items-center justify-center rounded-full bg-pine px-6 text-base font-medium text-white hover:bg-pine-deep"
+            <a
+              href={apkDownloadPath}
+              download
+              className="inline-flex min-h-12 items-center justify-center rounded-full bg-pine px-6 text-base font-medium text-on-pine hover:bg-pine-deep"
             >
               Get the Android app
-            </button>
-            <button
-              type="button"
-              onClick={onDownloadWindows}
-              className="inline-flex min-h-12 items-center justify-center rounded-full border border-line bg-paper px-6 text-base text-ink hover:border-ink"
-            >
-              Download for Windows
-            </button>
-            <button
-              type="button"
-              onClick={onOpenQrModal}
-              className="inline-flex min-h-12 items-center justify-center px-2 text-base text-pine hover:text-pine-deep sm:px-3"
-            >
-              Scan to install
-            </button>
+            </a>
+            
           </div>
 
           <p className="mt-8 max-w-xl text-sm leading-relaxed text-muted">

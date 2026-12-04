@@ -24,15 +24,6 @@ function LandingContent() {
     document.getElementById("download")?.scrollIntoView({ behavior: "smooth" });
   };
 
-  const handleDownloadApk = () => {
-    toast({
-      title: "Android install",
-      description: "The install steps are in the download section. The signed file is published with each release.",
-      type: "info",
-    });
-    scrollToDownload();
-  };
-
   const handleDownloadWindows = () => {
     toast({
       title: "Windows install",
@@ -55,7 +46,6 @@ function LandingContent() {
         <Hero
           onOpenQrModal={() => setIsQrOpen(true)}
           onOpenListenerModal={() => setIsListenerOpen(true)}
-          onDownloadApk={handleDownloadApk}
           onDownloadWindows={handleDownloadWindows}
         />
         <HowItWorks />
