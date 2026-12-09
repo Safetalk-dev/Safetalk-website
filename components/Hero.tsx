@@ -31,7 +31,7 @@ export function Hero({
             Someone to talk to, without giving your name.
           </h1>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">
-            SafeTalk matches you with a listener for a chat, a voice call, or a video call.
+            SafeTalk matches you with a listener for a chat or a voice call.
             You never share a phone number or an email. When you hang up, the conversation is erased.
           </p>
 
